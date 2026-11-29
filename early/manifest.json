@@ -1,0 +1,18 @@
+{
+  "packCount": 2,
+  "n": 200,
+  "packs": [
+    {
+      "id": "airnav-v1",
+      "subject": "Air Navigation",
+      "title": "Air Navigation pack v1",
+      "n": 100
+    },
+    {
+      "id": "fpm-mb-v1",
+      "subject": "Flight Planning & Mass and Balance",
+      "title": "Flight Planning & Mass and Balance pack v1",
+      "n": 100
+    }
+  ]
+}
