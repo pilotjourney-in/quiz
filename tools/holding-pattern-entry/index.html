@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holding Pattern Entry Trainer: Direct, Parallel or Teardrop? | Pilot Journey</title>
+<meta name="description" content="Practice holding pattern entries. Get a random heading, pick direct, parallel or teardrop, and see the sector and the reason.">
+<link rel="canonical" href="https://quiz.pilotjourney.in/tools/holding-pattern-entry/">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pilot Journey">
+<meta property="og:title" content="Holding Pattern Entry Trainer: Direct, Parallel or Teardrop? | Pilot Journey">
+<meta property="og:description" content="Practice holding pattern entries. Get a random heading, pick direct, parallel or teardrop, and see the sector and the reason.">
+<meta property="og:url" content="https://quiz.pilotjourney.in/tools/holding-pattern-entry/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Holding Pattern Entry Trainer: Direct, Parallel or Teardrop? | Pilot Journey">
+<meta name="twitter:description" content="Practice holding pattern entries. Get a random heading, pick direct, parallel or teardrop, and see the sector and the reason.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Holding Pattern Entry Trainer",
+  "url": "https://quiz.pilotjourney.in/tools/holding-pattern-entry/",
+  "description": "Practice holding pattern entries. Get a random heading, pick direct, parallel or teardrop, and see the sector and the reason.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript for the interactive trainer",
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "publisher": { "@type": "Organization", "name": "Pilot Journey" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a holding pattern entry?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is the way you join a holding pattern from the direction you arrive at the fix. There are three standard entries: direct, parallel and teardrop." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know which entry to use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Subtract the inbound track from your heading to the fix and bring the result into the range 0 to 359 degrees. For a right-hand hold, 111 to 179 is teardrop, 180 to 289 is parallel and everything else is direct. For a left-hand hold, 181 to 249 is teardrop, 71 to 180 is parallel and everything else is direct. Most published holds turn right, and the chart says when a hold turns left." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 70-degree line?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a line drawn through the fix at 70 degrees to the inbound track, on the holding side. Together with the inbound track it splits all arrivals into the 180-degree direct, 110-degree parallel and 70-degree teardrop sectors." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to allow for wind?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. This trainer assumes no wind, but in flight you correct the headings and the outbound timing of the entry and the hold for wind so that you stay inside the protected holding area." }
+    }
+  ]
+}
+</script>
+<style>
+:root{--navy:#0B1F3A;--card:#132C50;--card2:#1B3966;--line:#2E5288;--yellow:#FFC72C;--text:#FFFFFF;--muted:#C9D6EA;--ok:#7EF0AE;--bad:#FFA3A3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+a{color:var(--yellow);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.pj{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand{font-weight:700}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:22px 0 6px}
+h2{font-size:1.3rem;margin:28px 0 8px;color:var(--yellow)}
+.lede{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+@media (max-width:480px){.card{padding:10px}}
+.trainer{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:820px){.trainer{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.figure{margin:0}
+#diagram{display:block;width:100%;height:auto;max-width:480px;margin:0 auto;background:#0E2546;border-radius:12px}
+.caption{font-size:.9rem;color:var(--muted);margin:8px 2px 0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0}
+.modes legend{font-weight:600;margin-bottom:6px;padding:0}
+button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:12px;padding:8px 14px;border:2px solid var(--line);background:var(--card2);color:var(--text)}
+button:hover:not(:disabled){border-color:var(--yellow)}
+button:disabled{cursor:default;opacity:.75}
+button[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow);font-weight:700}
+.q{font-size:1.05rem;margin:4px 0 12px}
+.q strong{color:var(--yellow)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.choice{font-weight:700;letter-spacing:.3px;padding:10px 4px;font-size:.95rem}
+.choice.correct{background:#145A3A;border-color:var(--ok);opacity:1}
+.choice.wrong{background:#6A1E2A;border-color:var(--bad);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.primary{background:var(--yellow);color:var(--navy);border-color:var(--yellow);font-weight:700}
+.primary:hover:not(:disabled){border-color:#fff}
+.score{margin:10px 0 0;color:var(--muted)}
+.score b{color:var(--text)}
+#feedback{margin-top:12px}
+#feedback:empty{display:none}
+.fb{border-radius:12px;padding:12px;background:#0E2546;border:1px solid var(--line)}
+.fb .verdict{font-weight:800;font-size:1.1rem;margin:0 0 4px}
+.fb .verdict.ok{color:var(--ok)}
+.fb .verdict.no{color:var(--bad)}
+.fb p{margin:6px 0}
+.fb ol{margin:6px 0;padding-left:22px}
+.note{font-size:.92rem;color:var(--muted);border-left:3px solid var(--yellow);padding:4px 0 4px 10px;margin:14px 0 0}
+.progress{font-weight:600;color:var(--yellow);margin:0 0 4px;min-height:1.5em}
+.result{margin-top:12px}
+.result ul{padding-left:20px;margin:6px 0}
+.weak{background:var(--yellow);color:var(--navy);border-radius:6px;padding:1px 6px;font-weight:700}
+.anim{margin-top:10px}
+.anim-status{font-size:.9rem;color:var(--muted);margin:6px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;padding:8px 0}
+details p{margin:0 0 12px;color:var(--muted)}
+.links{padding-left:20px}
+.links li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:16px 0 28px;color:var(--muted);font-size:.92rem}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+noscript p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:380px){.choice{font-size:.82rem;padding:8px 2px}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><span class="pj" aria-hidden="true">PJ</span><span class="brand">Pilot Journey</span></div>
+</header>
+<main class="wrap" id="main">
+  <h1>Holding Pattern Entry Trainer</h1>
+  <p class="lede">You get a random inbound track and aircraft heading. Choose right-hand turns, left-hand turns or a mix, because different countries and procedures use different standard directions. Pick direct, parallel or teardrop, then see the sector, the reason and how the entry is flown.</p>
+
+  <noscript><p>The interactive trainer needs JavaScript. The explanation and FAQ below work without it.</p></noscript>
+
+  <section id="trainer" class="trainer" aria-label="Holding pattern entry trainer" hidden>
+    <div class="card">
+      <figure class="figure">
+        <svg id="diagram" viewBox="-200 -200 400 400" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">Holding pattern diagram</title>
+          <desc id="dg-desc">Loading diagram.</desc>
+        </svg>
+        <figcaption class="caption" id="dg-caption">North is up. The yellow arrow is the aircraft heading to the fix.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <fieldset class="modes" id="modes">
+        <legend>Mode</legend>
+        <button type="button" data-mode="practice" aria-pressed="true">Practice (Easy)</button>
+        <button type="button" data-mode="exam" aria-pressed="false">Exam</button>
+        <button type="button" data-mode="quiz" aria-pressed="false">10-question Quiz</button>
+      </fieldset>
+      <fieldset class="modes" id="holds">
+        <legend>Hold direction</legend>
+        <button type="button" data-hold="R" aria-pressed="true">Right-hand turns</button>
+        <button type="button" data-hold="L" aria-pressed="false">Left-hand turns</button>
+        <button type="button" data-hold="MIX" aria-pressed="false">Mixed</button>
+      </fieldset>
+      <p class="progress" id="progress"></p>
+      <p class="q" id="question">Loading question.</p>
+      <div class="choices" role="group" aria-label="Choose the entry">
+        <button type="button" class="choice" data-entry="DIRECT" aria-label="Answer: direct entry">DIRECT</button>
+        <button type="button" class="choice" data-entry="PARALLEL" aria-label="Answer: parallel entry">PARALLEL</button>
+        <button type="button" class="choice" data-entry="TEARDROP" aria-label="Answer: teardrop entry">TEARDROP</button>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="next">Next question</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="score" id="score" aria-live="polite">Session score: <b>0 / 0</b></p>
+      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+      <div class="anim" id="anim" hidden>
+        <div class="row">
+          <button type="button" id="animate">Show me how the entry is flown</button>
+          <button type="button" id="pause" hidden>Pause</button>
+        </div>
+        <p class="anim-status" id="anim-status" aria-live="polite"></p>
+      </div>
+      <div class="result" id="quiz-result" aria-live="polite"></div>
+      <p class="note">Sector boundaries allow a tolerance of 5 degrees (ICAO PANS-OPS, Doc 8168). Always follow the current published procedure.</p>
+    </div>
+  </section>
+
+  <h2 id="how">How the entries work</h2>
+  <p>A holding pattern is a racetrack flown around a fix when an aircraft has to wait. You fly the inbound leg towards the fix, turn in the direction the procedure specifies (right-hand in most published holds, left-hand where the chart says so), fly the outbound leg for a set time and turn back onto the inbound track. The entry is how you join that racetrack from the direction you happen to arrive.</p>
+  <p>To choose an entry, compare your heading to the fix with the inbound track. A line through the fix at 70 degrees to the inbound track, on the holding side, together with the inbound track itself, splits all arrivals into three sectors. For a right-hand hold the parallel sector is 110 degrees wide, the direct sector 180 degrees and the teardrop sector 70 degrees. In terms of heading minus inbound track, a right-hand hold has teardrop at 111 to 179, parallel at 180 to 289 and direct at 290 to 359 and 0 to 110. A left-hand hold is the mirror image: direct at 250 to 359 and 0 to 70, parallel at 71 to 180 and teardrop at 181 to 249.</p>
+
+  <h2 id="direct">Direct entry</h2>
+  <p>Fly to the fix, then turn in the holding direction onto the outbound leg and carry on with the pattern.</p>
+
+  <h2 id="parallel">Parallel entry</h2>
+  <p>At the fix, turn onto the outbound heading and fly parallel to the inbound track on the non-holding side for the outbound time. Then turn through more than 180 degrees towards the holding side and return to the fix or intercept the inbound track.</p>
+
+  <h2 id="teardrop">Teardrop entry</h2>
+  <p>At the fix, turn onto a heading 30 degrees off the outbound track (the reverse of the inbound track) on the holding side and fly it for the outbound time. Then turn towards the holding side, intercept the inbound track and fly back to the fix.</p>
+
+  <p>Read more on Pilot Journey:</p>
+  <ul class="links">
+    <li><a href="https://www.pilotjourney.in/2026/12/what-is-holding-pattern-why-planes.html">Holding Patterns Part 1: what a holding pattern is and why aircraft hold</a></li>
+    <li><a href="https://www.pilotjourney.in/p/dgca-cpl-ground-subjects.html">DGCA CPL ground subjects</a></li>
+    <li><a href="https://www.pilotjourney.in/p/aircraft-systems-and-aerodynamics.html">Aircraft systems and aerodynamics</a></li>
+    <li><a href="https://www.pilotjourney.in/p/pilot-training-india-abroad-costs.html">Pilot training in India and abroad: costs</a></li>
+    <li><a href="https://quiz.pilotjourney.in">More practice on the Pilot Journey quiz</a></li>
+    <li><a href="https://www.pilotjourney.in/guidance">Free guidance for student pilots</a></li>
+  </ul>
+
+  <h2 id="faq">FAQ</h2>
+  <details>
+    <summary>What is a holding pattern entry?</summary>
+    <p>It is the way you join a holding pattern from the direction you arrive at the fix. There are three standard entries: direct, parallel and teardrop.</p>
+  </details>
+  <details>
+    <summary>How do I know which entry to use?</summary>
+    <p>Subtract the inbound track from your heading to the fix and bring the result into the range 0 to 359 degrees. For a right-hand hold, 111 to 179 is teardrop, 180 to 289 is parallel and everything else is direct. For a left-hand hold, 181 to 249 is teardrop, 71 to 180 is parallel and everything else is direct. Most published holds turn right, and the chart says when a hold turns left.</p>
+  </details>
+  <details>
+    <summary>What is the 70-degree line?</summary>
+    <p>It is a line drawn through the fix at 70 degrees to the inbound track, on the holding side. Together with the inbound track it splits all arrivals into the 180-degree direct, 110-degree parallel and 70-degree teardrop sectors.</p>
+  </details>
+  <details>
+    <summary>Do I have to allow for wind?</summary>
+    <p>Yes. This trainer assumes no wind, but in flight you correct the headings and the outbound timing of the entry and the hold for wind so that you stay inside the protected holding area.</p>
+  </details>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Educational only, not flight training or exam advice.</p>
+    <p>&copy; Pilot Journey</p>
+  </div>
+</footer>
+
+<script id="pj-logic">
+/* Pure logic: no DOM access. Tested on page load (console only) and in Node. */
+var PJHold = (function () {
+  "use strict";
+  var ENTRIES = ["DIRECT", "PARALLEL", "TEARDROP"];
+
+  function norm(a) { a = a % 360; if (a < 0) a += 360; return a; }
+  function norm180(a) { a = norm(a); return a > 180 ? a - 360 : a; }
+  function show360(a) { a = Math.round(norm(a)); return a === 0 ? 360 : a; }
+  function pad3(a) { return ("00" + a).slice(-3); }
+  function turnKey(turn) {
+    if (turn === "R" || turn === "right" || turn === "RIGHT") return "R";
+    if (turn === "L" || turn === "left" || turn === "LEFT") return "L";
+    throw new Error("turn must be R or L");
+  }
+
+  /* The rule, exactly as specified. H = heading - inbound track, normalised to 0-359. */
+  function entryFor(inboundTrack, heading, turn) {
+    var H = norm(heading - inboundTrack);
+    if (turnKey(turn) === "L") {
+      if (H <= 70 || H >= 250) return "DIRECT";    // 250-359 and 0-70
+      if (H <= 180) return "PARALLEL";            // 71-180
+      return "TEARDROP";                          // 181-249
+    }
+    if (H <= 110 || H >= 290) return "DIRECT";      // right-hand: 290-359 and 0-110
+    if (H < 180) return "TEARDROP";                 // 111-179
+    return "PARALLEL";                              // 180-289
+  }
+
+  /* Sector wedges in H-space (degrees, start < end, may pass 360). Used for drawing. */
+  var SECTORS = {
+    L: [{ entry: "DIRECT", from: 250, to: 430, range: "250° to 070°" },
+        { entry: "PARALLEL", from: 70, to: 180, range: "071° to 180°" },
+        { entry: "TEARDROP", from: 180, to: 250, range: "181° to 249°" }],
+    R: [{ entry: "DIRECT", from: 290, to: 470, range: "290° to 110°" },
+        { entry: "TEARDROP", from: 110, to: 180, range: "111° to 179°" },
+        { entry: "PARALLEL", from: 180, to: 290, range: "180° to 289°" }]
+  };
+  /* Exact decision boundaries (between integer degrees). */
+  var EDGES = { L: [70.5, 180.5, 249.5], R: [110.5, 179.5, 289.5] };
+
+  function sectorsFor(turn) { return SECTORS[turnKey(turn)]; }
+  function sectorOf(entry, turn) {
+    var s = sectorsFor(turn);
+    for (var i = 0; i < s.length; i++) if (s[i].entry === entry) return s[i];
+    return null;
+  }
+  function boundaryDistance(H, turn) {
+    var e = EDGES[turnKey(turn)], best = 999;
+    for (var i = 0; i < e.length; i++) best = Math.min(best, Math.abs(norm180(H - e[i])));
+    return best;
+  }
+
+  function makeQuestion(rand, hold) {
+    rand = rand || Math.random;
+    hold = (hold === "R" || hold === "L") ? hold : "MIX";
+    for (var tries = 0; tries < 1000; tries++) {
+      var inbound = 5 * (1 + Math.floor(rand() * 72));        // 5..360
+      var turn = hold === "MIX" ? (rand() < 0.5 ? "R" : "L") : hold;
+      var heading = 1 + Math.floor(rand() * 360);              // 1..360
+      var H = norm(heading - inbound);
+      if (boundaryDistance(H, turn) <= 5) continue;            // never within 5 degrees of a boundary
+      return { inbound: inbound, turn: turn, heading: heading, H: H, entry: entryFor(inbound, heading, turn) };
+    }
+    throw new Error("could not make a question");
+  }
+
+  function entryWord(e) { return e.charAt(0) + e.slice(1).toLowerCase(); }
+  function sideWord(turn) { return turnKey(turn) === "R" ? "right-hand" : "left-hand"; }
+
+  function reasonFor(q) {
+    var sec = sectorOf(q.entry, q.turn), w = sec.to - sec.from;
+    return "Heading " + pad3(show360(q.heading)) + "° minus inbound track " + pad3(show360(q.inbound)) +
+      "° gives " + pad3(Math.round(q.H)) + "°. Your heading is inside the " + w + "-degree " +
+      q.entry.toLowerCase() + " sector (" + sec.range + " for a " + sideWord(q.turn) + " hold), so you fly a " +
+      q.entry.toLowerCase() + " entry.";
+  }
+
+  function actionsFor(q) {
+    var s = turnKey(q.turn) === "R" ? 1 : -1, out = show360(q.inbound + 180);
+    var turnName = s === 1 ? "right" : "left", other = s === 1 ? "left" : "right";
+    if (q.entry === "DIRECT") return [
+      "Fly to the fix and turn onto the outbound leg.",
+      "Here: cross the fix, turn " + turnName + " onto the outbound heading " + pad3(out) + "° and continue the hold."];
+    if (q.entry === "PARALLEL") return [
+      "Fly to the fix, turn onto the outbound heading, parallel to the inbound track on the non-holding side, fly the outbound time, turn through more than 180 degrees back toward the holding side, and return to the fix or intercept the inbound track.",
+      "Here: outbound heading " + pad3(out) + "° on the non-holding side, then a " + other + " turn of more than 180° back to the inbound track " + pad3(show360(q.inbound)) + "°."];
+    var tear = show360(q.inbound + 180 - 30 * s);
+    return [
+      "Fly to the fix, turn onto a heading 30 degrees off the outbound track (the reverse of the inbound track) on the holding side, fly the outbound time, turn toward the holding side to intercept the inbound track and return to the fix.",
+      "Here: teardrop heading " + pad3(tear) + "°, then turn " + turnName + " to intercept the inbound track " + pad3(show360(q.inbound)) + "°."];
+  }
+
+  /* Geometry. SVG units, fix at (0,0), north up (y grows downwards). */
+  var GEO = { L: 110, r: 28, rf: 12, D: 150 };
+  function dir(b) { var a = b * Math.PI / 180; return [Math.sin(a), -Math.cos(a)]; }
+  function bearing(p, t) { return norm(Math.atan2(t[0] - p[0], -(t[1] - p[1])) * 180 / Math.PI); }
+
+  /* Simulated aircraft path for the entry, as a list of [x, y] points. */
+  function entryPath(q) {
+    var s = turnKey(q.turn) === "R" ? 1 : -1, T = q.inbound, u = dir(T), n = dir(T + 90 * s);
+    var a = dir(q.heading), p = [-GEO.D * a[0], -GEO.D * a[1]], h = norm(q.heading), pts = [p.slice()];
+    function push() { pts.push([p[0], p[1]]); }
+    function move(len, hd) { var d = dir(hd); p[0] += len * d[0]; p[1] += len * d[1]; }
+    function straight(len) { var steps = Math.max(1, Math.ceil(len / 3)); for (var i = 0; i < steps; i++) { move(len / steps, h); push(); } }
+    function straightTo(t) { h = bearing(p, t); straight(Math.hypot(t[0] - p[0], t[1] - p[1])); p = [t[0], t[1]]; pts[pts.length - 1] = [t[0], t[1]]; }
+    function step(dirn, rad) { var seg = rad * Math.PI / 180; move(seg, h + dirn * 0.5); h = norm(h + dirn); push(); }
+    function turnTo(dirn, target, rad) { var deg = Math.round(norm((target - h) * dirn)); for (var i = 0; i < deg; i++) step(dirn, rad); h = norm(target); }
+    function homeTo(dirn, t, rad, minTurn) {
+      for (var turned = 0; turned < 400; turned++) {
+        if (turned >= minTurn && Math.abs(norm180(bearing(p, t) - h)) <= 1) break;
+        step(dirn, rad);
+      }
+      straightTo(t);
+    }
+    function shortest(target) { return norm180(target - h) >= 0 ? 1 : -1; }
+    var fix = [0, 0];
+    straightTo(fix);
+    h = norm(q.heading);
+    if (q.entry === "DIRECT") {
+      turnTo(s, T + 180, GEO.r);
+      var guard = 0;
+      while (-(p[0] * u[0] + p[1] * u[1]) < GEO.L && guard++ < 200) { move(2, h); push(); }
+      homeTo(s, fix, GEO.r, 90);
+    } else if (q.entry === "PARALLEL") {
+      var Q = [-u[0] * GEO.L - n[0] * GEO.r * 0.8, -u[1] * GEO.L - n[1] * GEO.r * 0.8];
+      homeTo(shortest(bearing(p, Q)), Q, GEO.rf, 0);
+      homeTo(-s, fix, GEO.r, 180);
+    } else {
+      var th = T + 180 - 30 * s;
+      turnTo(shortest(th), th, GEO.rf);
+      straight(GEO.L * 0.95);
+      homeTo(s, fix, GEO.r, 120);
+    }
+    return pts;
+  }
+
+  function compass(b) {
+    var names = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
+    return names[Math.round(norm(b) / 45) % 8];
+  }
+
+  /* Unit tests: console only. */
+  function runTests(log) {
+    log = log || function () {};
+    var passed = 0, failed = 0, failures = [];
+    function check(ok, msg) { if (ok) passed++; else { failed++; failures.push(msg); } }
+    var D = "DIRECT", P = "PARALLEL", T = "TEARDROP";
+    var leftT = [[0, D], [1, D], [70, D], [71, P], [180, P], [181, T], [249, T], [250, D], [359, D], [360, D]];
+    var rightT = [[0, D], [1, D], [110, D], [111, T], [179, T], [180, P], [289, P], [290, D], [359, D], [360, D]];
+    [360, 135].forEach(function (tr) {
+      leftT.forEach(function (c) { var hd = show360(tr + c[0]); check(entryFor(tr, hd, "L") === c[1], "L inbound " + tr + " H " + c[0] + " heading " + hd + " expected " + c[1] + " got " + entryFor(tr, hd, "L")); });
+      rightT.forEach(function (c) { var hd = show360(tr + c[0]); check(entryFor(tr, hd, "R") === c[1], "R inbound " + tr + " H " + c[0] + " heading " + hd + " expected " + c[1] + " got " + entryFor(tr, hd, "R")); });
+    });
+    check(entryFor(360, 0, "R") === entryFor(360, 360, "R"), "heading 0 equals heading 360");
+    check(entryFor(0, 90, "R") === entryFor(360, 90, "R"), "inbound 0 equals inbound 360");
+    ["R", "L"].forEach(function (tn) { var ok = true; for (var i = 0; i < 300; i++) if (makeQuestion(null, tn).turn !== tn) ok = false; check(ok, "makeQuestion respects hold " + tn); });
+    (function () { var seen = {}; for (var i = 0; i < 300; i++) seen[makeQuestion(null, "MIX").turn] = 1; check(seen.R && seen.L, "mixed gives both directions"); })();
+    // Every integer H agrees with the stated ranges, and sector widths are 180 / 110 / 70.
+    ["R", "L"].forEach(function (tn) {
+      var counts = { DIRECT: 0, PARALLEL: 0, TEARDROP: 0 };
+      for (var H = 0; H < 360; H++) counts[entryFor(360, show360(H), tn)]++;
+      check(counts.DIRECT === 181 && counts.PARALLEL === 110 && counts.TEARDROP === 69, tn + " integer counts " + JSON.stringify(counts));
+      var w = {}; sectorsFor(tn).forEach(function (s) { w[s.entry] = s.to - s.from; });
+      check(w.DIRECT === 180 && w.PARALLEL === 110 && w.TEARDROP === 70, tn + " sector widths " + JSON.stringify(w));
+    });
+    // 50 random questions: shown answer matches the maths, the drawn sector and the reason text.
+    for (var i = 0; i < 50; i++) {
+      var q = makeQuestion();
+      var H2 = norm(q.heading - q.inbound);
+      check(q.entry === entryFor(q.inbound, q.heading, q.turn), "random " + i + " stored entry mismatch");
+      check(q.inbound % 5 === 0 && q.inbound >= 5 && q.inbound <= 360, "random " + i + " inbound not multiple of 5");
+      check(boundaryDistance(H2, q.turn) > 5, "random " + i + " within 5 degrees of a boundary, H " + H2);
+      var sec = sectorOf(q.entry, q.turn), x = H2 < sec.from ? H2 + 360 : H2;
+      check(x > sec.from && x < sec.to, "random " + i + " heading not inside drawn " + q.entry + " sector, H " + H2);
+      check(reasonFor(q).indexOf("so you fly a " + q.entry.toLowerCase() + " entry") > -1, "random " + i + " reason text mismatch");
+      var path = entryPath(q), end = path[path.length - 1], bad = false;
+      path.forEach(function (pt) { if (!isFinite(pt[0]) || Math.abs(pt[0]) > 198 || Math.abs(pt[1]) > 198) bad = true; });
+      check(!bad && Math.hypot(end[0], end[1]) < 1.5, "random " + i + " path leaves diagram or does not end at fix");
+    }
+    log((failed ? "FAIL" : "PASS") + " holding entry tests: " + passed + " passed, " + failed + " failed");
+    return { passed: passed, failed: failed, failures: failures };
+  }
+
+  return { entryFor: entryFor, makeQuestion: makeQuestion, sectorsFor: sectorsFor, sectorOf: sectorOf, reasonFor: reasonFor,
+    actionsFor: actionsFor, entryPath: entryPath, dir: dir, norm: norm, show360: show360, pad3: pad3, compass: compass,
+    entryWord: entryWord, sideWord: sideWord, boundaryDistance: boundaryDistance, runTests: runTests, GEO: GEO, ENTRIES: ENTRIES };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = PJHold;
+</script>
+
+<script id="pj-ui">
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var H = PJHold, NS = "http://www.w3.org/2000/svg";
+  var res = H.runTests(function (m) { console.log(m); });
+  if (res.failed) console.error("Holding entry test failures:", res.failures);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $("diagram"), trainer = $("trainer");
+  trainer.hidden = false;
+
+  var state = { hold: "R", mode: "practice", q: null, answered: false, score: 0, total: 0, quiz: null, anim: null };
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function pt(v, d) { return [v[0] * d, v[1] * d]; }
+  function deg(n) { return H.pad3(H.show360(n)) + "°"; }
+  function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
+
+  var COLORS = { DIRECT: "rgba(126,240,174,0.22)", PARALLEL: "rgba(120,180,255,0.28)", TEARDROP: "rgba(255,199,44,0.26)" };
+  var STROKES = { DIRECT: "#7EF0AE", PARALLEL: "#8CC0FF", TEARDROP: "#FFC72C" };
+
+  function clearSvg() {
+    var keep = [$("dg-title"), $("dg-desc")];
+    Array.prototype.slice.call(svg.childNodes).forEach(function (c) { if (keep.indexOf(c) < 0) svg.removeChild(c); });
+  }
+
+  function draw(showSectors) {
+    var q = state.q, s = q.turn === "R" ? 1 : -1, T = q.inbound, G = H.GEO;
+    var u = H.dir(T), n = H.dir(T + 90 * s);
+    clearSvg();
+    var defs = el("defs", {}, svg);
+    var mk = el("marker", { id: "ah", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: "#FFC72C" }, mk);
+    var mk2 = el("marker", { id: "ahw", viewBox: "0 0 10 10", refX: "5", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: "#FFFFFF" }, mk2);
+
+    // compass rose ring
+    el("circle", { cx: 0, cy: 0, r: 186, fill: "none", stroke: "#2E5288", "stroke-width": 1 }, svg);
+    var nArrow = el("g", { transform: "translate(-172,-160)" }, svg);
+    el("path", { d: "M0,-22 L7,0 L0,-5 L-7,0 z", fill: "#FFFFFF" }, nArrow);
+    el("text", { x: 0, y: 16, "text-anchor": "middle", fill: "#FFFFFF", "font-size": 15, "font-weight": 700 }, nArrow, "N");
+
+    // obstacle points used to keep sector labels clear of the drawing
+    var obstacles = [], G0 = H.GEO, aIn = H.dir(q.heading), nn = H.dir(T + 90 * s);
+    for (var k = 0; k <= 10; k++) {
+      var along = -G0.L * k / 10;
+      obstacles.push([u[0] * along, u[1] * along]);
+      obstacles.push([u[0] * along + nn[0] * 2 * G0.r, u[1] * along + nn[1] * 2 * G0.r]);
+      obstacles.push([u[0] * along + nn[0] * (2 * G0.r + 45), u[1] * along + nn[1] * (2 * G0.r + 45)]);
+      obstacles.push([u[0] * along - nn[0] * 45, u[1] * along - nn[1] * 45]);
+    }
+    [-G0.L - G0.r].forEach(function (d) { obstacles.push([u[0] * d + nn[0] * G0.r, u[1] * d + nn[1] * G0.r]); });
+    for (var j = 30; j <= 170; j += 14) obstacles.push([-aIn[0] * j, -aIn[1] * j]);
+    function nearest(cx, cy, list) { var dm = 1e9; list.forEach(function (o) { dm = Math.min(dm, Math.hypot(o[0] - cx, (o[1] - cy) * 1.6)); }); return dm; }
+    // heading label: try both sides of the arrow at three distances, keep the one furthest from the racetrack
+    var a = H.dir(q.heading), track = obstacles.slice(0, 45), lx = 0, ly = 0, lanc = "middle", hBest = -1;
+    [[-1, 9], [1, 2 * G0.r + 9]].forEach(function (lo) {   // IN and OUT labels
+      var ox = nn[0] * lo[0], bx = -u[0] * G0.L * 0.72 + nn[0] * lo[1], by = -u[1] * G0.L * 0.72 + nn[1] * lo[1];
+      var cx = bx + (ox < -0.35 ? -32 : ox > 0.35 ? 32 : 0);
+      track.push([cx, by], [cx - 28, by], [cx + 28, by]);
+    });
+    [-4, 22, 45, 70].forEach(function (back) { [1, -1].forEach(function (side) {
+      var lb = pt(a, -H.GEO.D + back), po = H.dir(q.heading + 90 * side);
+      var x = lb[0] + po[0] * 10, y = lb[1] + po[1] * 10 + 5, an = po[0] < -0.35 ? "end" : po[0] > 0.35 ? "start" : "middle";
+      if (an === "middle") y += po[1] > 0 ? 8 : -2;
+      var cx = x + (an === "start" ? 36 : an === "end" ? -36 : 0);
+      if (Math.abs(cx) + 38 > 196 || Math.abs(y) > 192 || y < -178 && cx < -120) return;
+      var sc = Math.min(nearest(cx, y - 5, track), nearest(cx - 30, y - 5, track), nearest(cx + 30, y - 5, track)) - back * 0.15;
+      if (sc > hBest) { hBest = sc; lx = x; ly = y; lanc = an; }
+    }); });
+    var hc = lx + (lanc === "start" ? 36 : lanc === "end" ? -36 : 0);
+    obstacles.push([hc, ly - 5], [hc - 32, ly - 5], [hc + 32, ly - 5]);
+    var R = 180, lbest = null;
+    if (showSectors) {
+      // 70-degree line label: pick the clearest spot along either half of the line
+      var lscore = -1;
+      [0, 180].forEach(function (flip) { [100, 125, 150].forEach(function (rr) { [1, -1].forEach(function (side) {
+        var bb = T + 110 * s + flip, c0 = pt(H.dir(bb), rr), oo = pt(H.dir(bb + 90 * side), 14), cc = [clamp(c0[0] + oo[0], 160), clamp(c0[1] + oo[1], 178)];
+        var dm = Math.min(80, nearest(cc[0], cc[1], obstacles), nearest(cc[0] - 25, cc[1], obstacles), nearest(cc[0] + 25, cc[1], obstacles));
+        if (dm > lscore) { lscore = dm; lbest = cc; } }); }); });
+      obstacles.push(lbest, [lbest[0] - 25, lbest[1]], [lbest[0] + 25, lbest[1]]);
+      H.sectorsFor(q.turn).forEach(function (sec) {
+        var b1 = T + sec.from + 180, b2 = T + sec.to + 180, p1 = pt(H.dir(b1), R), p2 = pt(H.dir(b2), R);
+        var w = sec.to - sec.from;
+        el("path", { d: "M0,0 L" + f(p1[0]) + "," + f(p1[1]) + " A" + R + "," + R + " 0 " + (w > 180 ? 1 : 0) + " 1 " + f(p2[0]) + "," + f(p2[1]) + " Z",
+          fill: COLORS[sec.entry], stroke: "none" }, svg);
+        // place the label inside the wedge, as far as possible from the racetrack, arrow and other labels
+        var best = (b1 + b2) / 2, bestScore = -1e9;
+        for (var c = b1 + 12; c <= b2 - 12; c += 3) {
+          var cp = pt(H.dir(c), 140), dmin = 70;
+          obstacles.forEach(function (o) { dmin = Math.min(dmin, Math.hypot(o[0] - cp[0], (o[1] - cp[1]) * 1.6)); });
+          var score = dmin - Math.abs(c - (b1 + b2) / 2) * 0.05;
+          if (score > bestScore) { bestScore = score; best = c; }
+        }
+        var mid = pt(H.dir(best), 140);
+        var lbl = el("text", { x: f(clamp(mid[0], 150)), y: f(clamp(mid[1], 170)), "text-anchor": "middle", fill: STROKES[sec.entry], "font-size": 16, "font-weight": 800,
+          stroke: "#0B1F3A", "stroke-width": 4, "paint-order": "stroke" }, svg);
+        el("tspan", { x: f(clamp(mid[0], 150)), dy: 0 }, lbl, sec.entry);
+        el("tspan", { x: f(clamp(mid[0], 150)), dy: 17, "font-weight": 600 }, lbl, w + "°");
+      });
+      // 70-degree line through the fix (full line) and the inbound track extended beyond the fix
+      var a70 = pt(H.dir(T + 110 * s), R), b70 = pt(H.dir(T + 110 * s + 180), R);
+      el("line", { x1: f(a70[0]), y1: f(a70[1]), x2: f(b70[0]), y2: f(b70[1]), stroke: "#FFC72C", "stroke-width": 2.5, "stroke-dasharray": "8 6" }, svg);
+      var ext = pt(u, R);
+      el("line", { x1: 0, y1: 0, x2: f(ext[0]), y2: f(ext[1]), stroke: "#FFFFFF", "stroke-width": 2, "stroke-dasharray": "4 5" }, svg);
+      el("text", { x: f(lbest[0]), y: f(lbest[1] + 5), "text-anchor": "middle", fill: "#FFC72C", "font-size": 14, "font-weight": 700,
+        stroke: "#0B1F3A", "stroke-width": 4, "paint-order": "stroke" }, svg, "70° line");
+    }
+
+    // racetrack
+    var P = pt(u, -G.L), F2 = pt(n, 2 * G.r), P2 = [P[0] + F2[0], P[1] + F2[1]], sw = s === 1 ? 1 : 0;
+    el("path", { d: "M" + f(P[0]) + "," + f(P[1]) + " L0,0 A" + G.r + "," + G.r + " 0 0 " + sw + " " + f(F2[0]) + "," + f(F2[1]) +
+      " L" + f(P2[0]) + "," + f(P2[1]) + " A" + G.r + "," + G.r + " 0 0 " + sw + " " + f(P[0]) + "," + f(P[1]),
+      fill: "none", stroke: "#FFFFFF", "stroke-width": 3 }, svg);
+    // direction arrows on the legs
+    var mi = pt(u, -G.L * 0.45), mi2 = pt(u, -G.L * 0.45 + 1);
+    el("line", { x1: f(mi[0]), y1: f(mi[1]), x2: f(mi2[0]), y2: f(mi2[1]), stroke: "#FFFFFF", "stroke-width": 3, "marker-end": "url(#ahw)" }, svg);
+    var mo = [F2[0] - u[0] * G.L * 0.55, F2[1] - u[1] * G.L * 0.55], mo2 = [mo[0] - u[0], mo[1] - u[1]];
+    el("line", { x1: f(mo[0]), y1: f(mo[1]), x2: f(mo2[0]), y2: f(mo2[1]), stroke: "#FFFFFF", "stroke-width": 3, "marker-end": "url(#ahw)" }, svg);
+    // labels
+    function sideLabel(base, o, dist, text, fill, size) {
+      var x = base[0] + o[0] * dist, y = base[1] + o[1] * dist + 5;
+      var anchor = o[0] < -0.35 ? "end" : o[0] > 0.35 ? "start" : "middle";
+      if (anchor === "middle") y += o[1] > 0 ? 6 : -2;
+      el("text", { x: f(x), y: f(y), "text-anchor": anchor, fill: fill, "font-size": size, "font-weight": 700,
+        stroke: "#0B1F3A", "stroke-width": 4, "paint-order": "stroke" }, svg, text);
+    }
+    var li = pt(u, -G.L * 0.72), nNeg = [-n[0], -n[1]];
+    sideLabel(li, nNeg, 9, "IN " + deg(T), "#FFFFFF", 15);
+    sideLabel([li[0] + F2[0], li[1] + F2[1]], n, 9, "OUT " + deg(T + 180), "#C9D6EA", 14);
+
+    // arrival arrow
+    var A = pt(a, -H.GEO.D), E = pt(a, -11);
+    el("line", { x1: f(A[0]), y1: f(A[1]), x2: f(E[0]), y2: f(E[1]), stroke: "#FFC72C", "stroke-width": 4, "marker-end": "url(#ah)" }, svg);
+    el("text", { x: f(lx), y: f(clamp(ly, 190)), "text-anchor": lanc, fill: "#FFC72C", "font-size": 16, "font-weight": 800,
+      stroke: "#0B1F3A", "stroke-width": 4, "paint-order": "stroke" }, svg, "HDG " + deg(q.heading));
+
+    // fix
+    el("polygon", { points: "0,-8 8,6 -8,6", fill: "#0B1F3A", stroke: "#FFFFFF", "stroke-width": 2.5 }, svg);
+    var fl = pt(n, -20);
+    el("text", { x: f(fl[0] - u[0] * 6), y: f(fl[1] - u[1] * 6 + 5), "text-anchor": "middle", fill: "#FFFFFF", "font-size": 14, "font-weight": 700,
+      stroke: "#0B1F3A", "stroke-width": 4, "paint-order": "stroke" }, svg, "FIX");
+
+    state.layer = el("g", { id: "pathLayer" }, svg);
+    describe(showSectors);
+  }
+
+  function describe(showSectors) {
+    var q = state.q, s = q.turn === "R" ? 1 : -1;
+    var d = "North-up diagram of a " + H.sideWord(q.turn) + " holding pattern. The inbound track is " + deg(q.inbound) +
+      " towards the fix, the outbound leg is " + deg(q.inbound + 180) + ", and the racetrack lies to the " +
+      H.compass(q.inbound + 90 * s) + " of the inbound track. The aircraft approaches the fix from the " +
+      H.compass(q.heading + 180) + " on heading " + deg(q.heading) + ".";
+    if (showSectors) {
+      d += " Shaded entry sectors by heading minus inbound track: " + H.sectorsFor(q.turn).map(function (x) {
+        return x.entry.toLowerCase() + " " + x.range + " (" + (x.to - x.from) + " degrees)"; }).join(", ") +
+        ". A dashed 70-degree line runs through the fix on the holding side.";
+      if (state.answered) d += " The aircraft heading is in the " + q.entry.toLowerCase() + " sector.";
+    }
+    $("dg-desc").textContent = d;
+  }
+
+  function questionText() {
+    var q = state.q;
+    $("question").innerHTML = "Inbound track <strong>" + deg(q.inbound) + "</strong>, <strong>" + H.sideWord(q.turn) +
+      "</strong> hold. Aircraft heading to the fix <strong>" + deg(q.heading) +
+      "</strong>, no wind. Which entry?";
+  }
+
+  function setChoices(enabled) {
+    Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) {
+      b.disabled = !enabled; b.classList.remove("correct", "wrong");
+      if (enabled) b.removeAttribute("aria-describedby");
+    });
+  }
+
+  function updateScore() { $("score").innerHTML = "Session score: <b>" + state.score + " / " + state.total + "</b>"; }
+
+  function newQuestion() {
+    stopAnim();
+    state.q = H.makeQuestion(null, state.hold);
+    state.answered = false;
+    $("feedback").innerHTML = "";
+    $("anim").hidden = true;
+    $("anim-status").textContent = "";
+    setChoices(true);
+    questionText();
+    draw(state.mode === "practice");
+    if (state.mode === "quiz") {
+      $("progress").textContent = "Question " + (state.quiz.index + 1) + " of 10";
+      $("next").textContent = "Next question";
+    } else {
+      $("progress").textContent = state.mode === "practice" ? "Practice: sector lines shown" : "Exam: nothing shown until you answer";
+    }
+    $("next").disabled = state.mode === "quiz";
+  }
+
+  function answer(choice) {
+    if (state.answered) return;
+    var q = state.q, ok = choice === q.entry;
+    state.answered = true;
+    state.total++; if (ok) state.score++;
+    updateScore();
+    Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) {
+      b.disabled = true;
+      if (b.getAttribute("data-entry") === q.entry) b.classList.add("correct");
+      else if (b.getAttribute("data-entry") === choice) b.classList.add("wrong");
+    });
+    draw(true);
+    var acts = H.actionsFor(q);
+    $("feedback").innerHTML = '<div class="fb"><p class="verdict ' + (ok ? "ok" : "no") + '">' +
+      (ok ? "Correct: " : "Not quite. You chose " + H.entryWord(choice) + ". Correct answer: ") + H.entryWord(q.entry) + " entry</p>" +
+      "<p>" + H.reasonFor(q) + "</p><p><b>How to fly it:</b></p><ol><li>" + acts[0] + "</li><li>" + acts[1] + "</li></ol></div>";
+    $("anim").hidden = false;
+    $("animate").textContent = "Show me how the entry is flown";
+    $("next").disabled = false;
+    if (state.mode === "quiz") {
+      var z = state.quiz; z.index++;
+      z.stats[q.entry].asked++; if (ok) { z.stats[q.entry].right++; z.score++; }
+      if (z.index >= 10) { finishQuiz(); $("next").textContent = "Start a new quiz"; }
+    }
+  }
+
+  function finishQuiz() {
+    var z = state.quiz, rows = [], worst = 2, weak = [];
+    H.ENTRIES.forEach(function (e) {
+      var st = z.stats[e];
+      if (st.asked) { var r = st.right / st.asked; if (r < worst - 1e-9) { worst = r; weak = [e]; } else if (Math.abs(r - worst) < 1e-9) weak.push(e); }
+    });
+    if (worst === 1) weak = [];
+    H.ENTRIES.forEach(function (e) {
+      var st = z.stats[e], isWeak = weak.indexOf(e) > -1;
+      rows.push("<li>" + (isWeak ? '<span class="weak">' + H.entryWord(e) + " (weakest)</span>" : H.entryWord(e)) + ": " +
+        (st.asked ? st.right + " / " + st.asked + " correct" : "not asked") + "</li>");
+    });
+    $("quiz-result").innerHTML = '<div class="fb"><p class="verdict ok">Quiz complete: ' + z.score + " / 10</p><ul>" + rows.join("") + "</ul>" +
+      (weak.length ? "<p>Focus next on the " + weak.map(function (e) { return e.toLowerCase(); }).join(" and ") + " entry" + (weak.length > 1 ? " types" : "") + ".</p>" :
+        "<p>No weak spot: every entry type was answered correctly.</p>") + "</div>";
+    $("progress").textContent = "Quiz finished";
+    state.quiz.done = true;
+  }
+
+  function startQuiz() {
+    state.quiz = { index: 0, score: 0, done: false, stats: { DIRECT: { asked: 0, right: 0 }, PARALLEL: { asked: 0, right: 0 }, TEARDROP: { asked: 0, right: 0 } } };
+    $("quiz-result").innerHTML = "";
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll("#modes button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+    $("quiz-result").innerHTML = "";
+    if (m === "quiz") startQuiz(); else state.quiz = null;
+    newQuestion();
+  }
+
+  /* Animation */
+  function stopAnim() {
+    if (state.anim && state.anim.raf) cancelAnimationFrame(state.anim.raf);
+    state.anim = null;
+    $("pause").hidden = true;
+  }
+
+  function animate() {
+    stopAnim();
+    var pts = H.entryPath(state.q), layer = state.layer;
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    var dstr = pts.map(function (p, i) { return (i ? "L" : "M") + f(p[0]) + "," + f(p[1]); }).join(" ");
+    var path = el("path", { d: dstr, fill: "none", stroke: "#FF8FB1", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, layer);
+    var plane = el("g", {}, layer);
+    el("path", { d: "M0,-11 L3,-3 L11,2 L11,4 L3,2 L2,8 L5,10 L5,12 L0,11 L-5,12 L-5,10 L-2,8 L-3,2 L-11,4 L-11,2 L-3,-3 z", fill: "#FFFFFF", stroke: "#0B1F3A", "stroke-width": 1 }, plane);
+    var cum = [0];
+    for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    var total = cum[cum.length - 1];
+    function place(dist) {
+      var k = 1; while (k < cum.length - 1 && cum[k] < dist) k++;
+      var a = pts[k - 1], b = pts[k], seg = cum[k] - cum[k - 1] || 1, t = Math.min(1, Math.max(0, (dist - cum[k - 1]) / seg));
+      var x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+      var hdg = Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI;
+      plane.setAttribute("transform", "translate(" + f(x) + "," + f(y) + ") rotate(" + f(hdg) + ")");
+      path.setAttribute("stroke-dasharray", f(total) + " " + f(total));
+      path.setAttribute("stroke-dashoffset", f(total - dist));
+    }
+    var name = H.entryWord(state.q.entry) + " entry";
+    if (reduceMQ.matches) {
+      place(total);
+      $("anim-status").textContent = "Reduced motion is on, so the full " + name.toLowerCase() + " path is shown without animation (pink line).";
+      $("animate").textContent = "Show the path again";
+      return;
+    }
+    var DURATION = 7000;
+    var A = state.anim = { start: null, elapsed: 0, paused: false, raf: 0 };
+    $("pause").hidden = false; $("pause").textContent = "Pause";
+    $("anim-status").textContent = "Playing: " + name + " (pink line).";
+    function frame(ts) {
+      if (state.anim !== A) return;
+      if (A.start === null) A.start = ts - A.elapsed;
+      A.elapsed = ts - A.start;
+      var prog = Math.min(1, A.elapsed / DURATION);
+      place(total * prog);
+      if (prog < 1) A.raf = requestAnimationFrame(frame);
+      else { $("pause").hidden = true; $("anim-status").textContent = name + " shown. Back at the fix, ready to continue the hold."; $("animate").textContent = "Replay"; state.anim = null; }
+    }
+    A.togglePause = function () {
+      if (A.paused) { A.paused = false; A.start = null; A.raf = requestAnimationFrame(frame); $("pause").textContent = "Pause"; $("anim-status").textContent = "Playing: " + name + "."; }
+      else { A.paused = true; cancelAnimationFrame(A.raf); $("pause").textContent = "Resume"; $("anim-status").textContent = "Paused."; }
+    };
+    place(0);
+    A.raf = requestAnimationFrame(frame);
+  }
+
+  /* Events */
+  Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) {
+    b.addEventListener("click", function () { answer(b.getAttribute("data-entry")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#holds button"), function (b) {
+    b.addEventListener("click", function () {
+      state.hold = b.getAttribute("data-hold");
+      state.score = 0; state.total = 0; updateScore();
+      Array.prototype.forEach.call(document.querySelectorAll("#holds button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      setMode(state.mode);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#modes button"), function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+  $("next").addEventListener("click", function () {
+    if (state.mode === "quiz" && state.quiz && state.quiz.done) { startQuiz(); }
+    newQuestion();
+  });
+  $("reset").addEventListener("click", function () {
+    state.score = 0; state.total = 0; updateScore();
+    setMode(state.mode);
+  });
+  $("animate").addEventListener("click", animate);
+  $("pause").addEventListener("click", function () { if (state.anim && state.anim.togglePause) state.anim.togglePause(); });
+
+  setMode("practice");
+  window.__pjState = state; // read-only hook for manual testing in the console
+})();
+</script>
+</body>
+</html>
